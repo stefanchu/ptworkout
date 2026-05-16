@@ -49,7 +49,7 @@ export default function Home() {
           Stefan&apos;s Workout Progress
         </h1>
         <p style={{ color: "#64748b", fontSize: 14 }}>
-          {stats.dateFirst} → {stats.dateLast} · Jun 2025 – Mar 2026
+          {stats.dateFirst} → {stats.dateLast}
         </p>
       </div>
 
@@ -105,7 +105,7 @@ export default function Home() {
       </div>
 
       <p style={{ color: "#334155", fontSize: 12, textAlign: "center" }}>
-        Data sourced from Stefan&apos;s Workout Program · Months 1–9
+        Data sourced from Stefan&apos;s Workout Program · Months 1–11
       </p>
     </div>
   );
