@@ -85,6 +85,48 @@ export function getTopExercises(n = 8) {
     .map(([name, count]) => ({ name, count }));
 }
 
+// Key lift progress summary
+export function getKeyLiftSummary() {
+  const KEY_LIFTS = [
+    { label: "Bench Press", names: ["Barbell Bench Press", "Incline Smith Machine Bench Press"] },
+    { label: "Squat / Legs", names: ["Barbell Squat", "FFESS", "Bulgarian Split Squats"] },
+    { label: "Lat Pull", names: ["Close-Grip Lat Pulldown", "NG Lat Pulldown", "Lat Pulldown", "Wide-Grip Lat Pulldown"] },
+    { label: "Row", names: ["Seated Row", "Seated Cable Row"] },
+  ];
+
+  const uniqueMonths = [...new Set(workouts.map((w) => w.month))];
+
+  return KEY_LIFTS.map(({ label, names }) => {
+    const byMonth: Record<string, number[]> = {};
+
+    for (const workout of workouts) {
+      const matches = workout.exercises.filter((ex) =>
+        names.some((n) => n.toLowerCase() === ex.name.toLowerCase())
+      );
+      if (matches.length === 0) continue;
+      const weights = matches.flatMap((ex) =>
+        ex.sets.map((s) => s.weight).filter((w): w is number => w !== null && w > 0)
+      );
+      if (weights.length === 0) continue;
+      if (!byMonth[workout.month]) byMonth[workout.month] = [];
+      byMonth[workout.month].push(Math.max(...weights));
+    }
+
+    const monthlyMax = uniqueMonths
+      .filter((m) => byMonth[m])
+      .map((m) => ({ month: m, max: Math.max(...byMonth[m]) }));
+
+    if (monthlyMax.length === 0) return { label, monthlyMax: [], change: null, pct: null };
+
+    const first = monthlyMax[0].max;
+    const last = monthlyMax[monthlyMax.length - 1].max;
+    const change = Math.round((last - first) * 10) / 10;
+    const pct = Math.round(((last - first) / first) * 100);
+
+    return { label, monthlyMax, change, pct };
+  });
+}
+
 // Summary stats
 export function getSummaryStats() {
   const totalWorkouts = workouts.length;

@@ -4,14 +4,17 @@ import {
   getWorkoutVolumes,
   getTopExercises,
   getSummaryStats,
+  getKeyLiftSummary,
 } from "./data";
 import LiftChart from "./components/LiftChart";
 import VolumeChart from "./components/VolumeChart";
 import FrequencyChart from "./components/FrequencyChart";
 import TopExercises from "./components/TopExercises";
+import ProgressSummary from "./components/ProgressSummary";
 
 export default function Home() {
   const stats = getSummaryStats();
+  const liftSummary = getKeyLiftSummary();
   const benchData = getExerciseProgression("Barbell Bench Press");
   const squatData = getExerciseProgression("Barbell Squat");
   const latData = [
@@ -82,6 +85,8 @@ export default function Home() {
           </div>
         ))}
       </div>
+
+      <ProgressSummary data={liftSummary} />
 
       {/* Main Lift Charts */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))", gap: 20, marginBottom: 20 }}>
